@@ -1,0 +1,381 @@
+.stage-note {
+  top: calc(var(--top) + 4vh);
+  left: var(--side);
+  width: var(--panel);
+}
+.stage-note h3,
+.stage-actions h3,
+.stage-actions button,
+.stage-note button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stage-note h3,
+.stage-actions h3 {
+  font-size: 1.35em;
+  color: var(--gold);
+}
+.stage-note p {
+  font-size: 1em;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.scene-tip {
+  color: #b9d1dd;
+}
+.stage-note button {
+  color: var(--mint);
+  margin-top: 14px;
+}
+.stage-note button svg,
+.stage-actions svg {
+  width: 18px;
+  height: 18px;
+}
+.stage-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  bottom: calc(var(--tab) + 3vh);
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  transform: translateX(-50%);
+  padding: 12px 23px;
+}
+.stage-actions button {
+  font-size: 1.08em;
+  min-height: 35px;
+}
+.stage-actions .main-action {
+  padding: 10px 18px;
+  border: 1px solid #d7b77e;
+  color: var(--bright);
+  background: linear-gradient(#155256, #083039);
+  border-radius: 3px;
+}
+.stage-actions .main-action:disabled {
+  opacity: 0.6;
+}
+.hp {
+  display: flex;
+  position: absolute;
+  width: min(45vw, 600px);
+  justify-content: space-between;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--top) + 9vh);
+}
+.hp span {
+  width: 44%;
+  border-bottom: 4px solid #09151e;
+  color: #fff;
+  font-size: 1.2em;
+  padding-bottom: 6px;
+  position: relative;
+}
+.hp span:last-child {
+  text-align: right;
+}
+.hp i {
+  display: block;
+  background: var(--mint);
+  height: 4px;
+  position: absolute;
+  bottom: -4px;
+  box-shadow: 0 0 9px #2ef0e98c;
+  transition: width 0.3s;
+}
+.hp span:last-child i {
+  background: #ff927f;
+  right: 0;
+}
+.roundlog {
+  position: absolute;
+  bottom: 110%;
+  right: 0;
+  background: #00111fef;
+  padding: 14px;
+  border: var(--border);
+  color: #dfeced;
+  max-height: 28vh;
+  overflow: auto;
+  line-height: 1.8;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #020d18ac;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: min(706px, 94vw);
+  max-height: 89dvh;
+  padding: 0;
+  color: #ddecf0;
+  background: radial-gradient(ellipse at top left, #15394a 0%, #061a2af9 53%, #071626 100%);
+  box-shadow:
+    0 22px 60px #0009,
+    inset 0 0 45px #33708328;
+  border: 1px solid #dfbc7bb5;
+  border-radius: 6px;
+}
+.dialog:before,
+.dialog:after {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+  width: 33px;
+  height: 33px;
+  border: 2px solid #e2c78f;
+}
+.dialog:before {
+  left: 5px;
+  top: 5px;
+  border-bottom: none;
+  border-right: none;
+}
+.dialog:after {
+  bottom: 5px;
+  right: 5px;
+  border-top: none;
+  border-left: none;
+}
+.dialog-title {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 27px 17px;
+  background: linear-gradient(90deg, #d6ac5920, transparent 78%);
+  border-bottom: var(--border);
+}
+.dialog-title h2 {
+  color: var(--gold);
+  font: 30px var(--ink);
+  letter-spacing: 0.12em;
+}
+.dialog-title button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: var(--border);
+  border-radius: 50%;
+}
+.dialog-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 27px 28px;
+  font-size: 16px;
+  line-height: 1.68;
+  scroll-behavior: smooth;
+}
+.dialog-body .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.dialog-body .actions,
+.dialog-body .tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.dialog-body .tabs {
+  padding-bottom: 12px;
+  border-bottom: var(--border);
+}
+.dialog-body .grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 12px;
+}
+.dialog-body .card {
+  display: block;
+  min-width: 0;
+  text-align: left;
+  border-radius: 5px;
+  background: linear-gradient(125deg, #1f495858, #0b223476);
+  padding: 14px 16px;
+  border: 1px solid #92b9bf42;
+  overflow-wrap: anywhere;
+}
+.dialog-body .card.stack {
+  display: flex;
+  gap: 8px;
+}
+.dialog-body .muted {
+  color: #abc2ce;
+  font-size: 0.93em;
+}
+.dialog-body h3 {
+  font-size: 1.27em;
+  color: var(--gold);
+}
+.dialog-body h4 {
+  font-size: 1.12em;
+  color: var(--bright);
+}
+.dialog-body .row {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.dialog-body p {
+  margin: 0.3em 0;
+}
+.dialog-body .gold {
+  color: var(--gold);
+}
+.dialog-body .mint {
+  color: var(--mint);
+}
+.dialog-body .danger {
+  color: #ffb29d;
+  border-color: #d27d60a1;
+}
+
+.dialog-body button,
+.dialog-body select {
+  color: #e5eeee;
+  border: 1px solid #90bbbe78;
+  background: #173d4b94;
+  min-height: 37px;
+  font-size: 0.94em;
+  line-height: 1.4;
+  padding: 7px 13px;
+  border-radius: 3px;
+  max-width: 100%;
+  white-space: normal;
+}
+.dialog-body button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--bright);
+}
+.dialog-body button.active,
+.dialog-body .card.active {
+  background: #146b6752;
+  color: var(--mint);
+  border-color: #56daca;
+}
+.dialog-body button.primary {
+  border-color: #ebca8e;
+  background: linear-gradient(#786038, #4c3a23);
+  color: var(--bright);
+}
+.dialog-body .pill {
+  display: inline-block;
+  font-size: 0.82em;
+  line-height: 1.6;
+  border-radius: 3px;
+  background: #5ba0982b;
+  border: 1px solid #8cc7be4c;
+  color: var(--mint);
+  padding: 2px 7px;
+}
+.dialog-body input,
+.dialog-body textarea,
+.dialog-body select {
+  width: 100%;
+  border: 1px solid #bdd8d84f;
+  background: #051827d9;
+  color: #e8f8fd;
+  border-radius: 4px;
+  padding: 10px;
+  outline: none;
+}
+.dialog-body textarea {
+  height: 108px;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.dialog-body input:focus,
+.dialog-body select:focus,
+.dialog-body textarea:focus {
+  border-color: var(--mint);
+}
+.dialog-body summary {
+  color: var(--gold);
+  cursor: pointer;
+}
+@media (max-width: 780px) {
+  .stage-note {
+    top: 136px;
+    width: calc(100% - 75px);
+    max-width: 355px;
+  }
+  .stage-note h3 {
+    font-size: 15px;
+  }
+  .stage-note h3 svg {
+    width: 17px;
+    height: 17px;
+  }
+  .stage-note p {
+    font-size: 12px;
+    margin: 4px 0 0;
+  }
+  .stage-note button {
+    position: absolute;
+    right: 11px;
+    top: 6px;
+    margin: 0;
+    font-size: 12px;
+    padding: 8px 1px;
+  }
+  .scene-tip {
+    display: none;
+  }
+  .stage-actions {
+    max-width: 94vw;
+    padding: 10px;
+    bottom: calc(var(--tab) + 2.5vh);
+    gap: 9px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .stage-actions .main-action {
+    padding: 7px 11px;
+  }
+  .stage-actions h3 {
+    font-size: 15px;
+  }
+  .stage-actions svg {
+    width: 14px;
+  }
+  .hp {
+    width: 88%;
+    top: 217px;
+    font-size: 12px;
+  }
+  .dialog-title {
+    padding: 15px 18px;
+  }
+  .dialog-title h2 {
+    font-size: 25px;
+  }
+  .dialog-body {
+    font-size: 15px;
+    padding: 15px 16px 20px;
+  }
+  .dialog-body .card {
+    padding: 12px;
+  }
+  .dialog-body button {
+    padding: 7px 10px;
+  }
+}

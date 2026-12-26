@@ -2,10 +2,8 @@ export type SoundName = 'breath' | 'fire' | 'thunder' | 'sword' | 'bell' | 'loot
 
 // D, E, F#, A, B. Each line ends on a long held note or a rest.
 const score = [
-  293.66, 440, 493.88, 659.26, 587.33, 0, 440, 329.63,
-  369.99, 493.88, 440, 293.66, 0, 329.63, 369.99, 0,
-  587.33, 659.26, 739.99, 880, 739.99, 0, 493.88, 440,
-  329.63, 369.99, 440, 329.63, 293.66, 0, 0, 0,
+  293.66, 440, 493.88, 659.26, 587.33, 0, 440, 329.63, 369.99, 493.88, 440, 293.66, 0, 329.63, 369.99, 0, 587.33,
+  659.26, 739.99, 880, 739.99, 0, 493.88, 440, 329.63, 369.99, 440, 329.63, 293.66, 0, 0, 0,
 ]
 
 function makeInstrument(ctx: AudioContext) {
@@ -29,8 +27,14 @@ function makeInstrument(ctx: AudioContext) {
   const data = hiss.getChannelData(0)
   for (let i = 0; i < data.length; i++) data[i] = 2 * Math.random() - 1
 
-  function voice(source: AudioScheduledSourceNode, output: AudioNode, t: number,
-    attack: number, duration: number, volume: number) {
+  function voice(
+    source: AudioScheduledSourceNode,
+    output: AudioNode,
+    t: number,
+    attack: number,
+    duration: number,
+    volume: number,
+  ) {
     const envelope = ctx.createGain()
     envelope.gain.setValueAtTime(0, t)
     envelope.gain.linearRampToValueAtTime(volume, t + attack)
@@ -45,8 +49,15 @@ function makeInstrument(ctx: AudioContext) {
     source.stop(t + duration + 0.02)
   }
 
-  function tone(t: number, hz: number, duration: number, volume: number,
-    end = hz, attack = 0.012, type: OscillatorType = 'sine') {
+  function tone(
+    t: number,
+    hz: number,
+    duration: number,
+    volume: number,
+    end = hz,
+    attack = 0.012,
+    type: OscillatorType = 'sine',
+  ) {
     const osc = ctx.createOscillator()
     osc.type = type
     osc.frequency.setValueAtTime(hz, t)
@@ -54,8 +65,15 @@ function makeInstrument(ctx: AudioContext) {
     voice(osc, osc, t, attack, duration, volume)
   }
 
-  function noise(t: number, hz: number, end: number, duration: number, volume: number,
-    attack = 0.008, type: BiquadFilterType = 'bandpass') {
+  function noise(
+    t: number,
+    hz: number,
+    end: number,
+    duration: number,
+    volume: number,
+    attack = 0.008,
+    type: BiquadFilterType = 'bandpass',
+  ) {
     const source = ctx.createBufferSource()
     const filter = ctx.createBiquadFilter()
     source.buffer = hiss
@@ -104,8 +122,7 @@ function makeInstrument(ctx: AudioContext) {
       case 'fire':
         noise(t, 920, 160, 2.25, 0.59, 0.25, 'lowpass')
         for (let i = 0; i < 12; i++) {
-          noise(t + i * 0.09 + Math.random() * 0.07, 1600 + Math.random() * 4600,
-            710, 0.09, 0.19, 0.001)
+          noise(t + i * 0.09 + Math.random() * 0.07, 1600 + Math.random() * 4600, 710, 0.09, 0.19, 0.001)
         }
         break
       case 'thunder':
@@ -123,13 +140,19 @@ function makeInstrument(ctx: AudioContext) {
         break
       case 'bell':
         for (const [ratio, volume, duration] of [
-          [1, 0.28, 8], [1.004, 0.105, 6], [1.5, 0.14, 5.2], [2.13, 0.12, 4],
-          [2.69, 0.085, 3], [4.07, 0.049, 2], [5.42, 0.028, 0.95],
-        ] as const) tone(t, 146.83 * ratio, duration, volume)
+          [1, 0.28, 8],
+          [1.004, 0.105, 6],
+          [1.5, 0.14, 5.2],
+          [2.13, 0.12, 4],
+          [2.69, 0.085, 3],
+          [4.07, 0.049, 2],
+          [5.42, 0.028, 0.95],
+        ] as const)
+          tone(t, 146.83 * ratio, duration, volume)
         noise(t, 680, 180, 0.25, 0.2)
         break
       case 'loot':
-        [440, 587.33, 739.99, 880, 1174.66, 1760].forEach((hz, i) => {
+        ;[440, 587.33, 739.99, 880, 1174.66, 1760].forEach((hz, i) => {
           tone(t + i * 0.088, hz, 1.9, 0.115)
           tone(t + i * 0.088, hz * 2.006, 0.81, 0.028)
         })
@@ -137,14 +160,19 @@ function makeInstrument(ctx: AudioContext) {
     }
   }
   const clock = window.setInterval(playBar, 1650)
-  void ctx.resume().then(playBar).catch(() => {})
+  void ctx
+    .resume()
+    .then(playBar)
+    .catch(() => {})
   return {
     play,
     close() {
       window.clearInterval(clock)
       input.gain.setTargetAtTime(0, ctx.currentTime, 0.009)
       feedback.gain.setTargetAtTime(0, ctx.currentTime, 0.009)
-      window.setTimeout(() => { void ctx.close().catch(() => {}) }, 55)
+      window.setTimeout(() => {
+        void ctx.close().catch(() => {})
+      }, 55)
     },
   }
 }

@@ -5,8 +5,28 @@ type Amount = BigNum | number | string
 const P = 42
 const LIMIT = 1_000_000_000
 const ten = Array.from({ length: 2 * P + 5 }, (_, i) => 10n ** BigInt(i))
-const units = ['', '万', '亿', '兆', '京', '垓', '秭', '穰', '沟', '涧', '正', '载', '极',
-  '恒河沙', '阿僧祇', '那由他', '不可思议', '无量大数', '元会', '鸿蒙元']
+const units = [
+  '',
+  '万',
+  '亿',
+  '兆',
+  '京',
+  '垓',
+  '秭',
+  '穰',
+  '沟',
+  '涧',
+  '正',
+  '载',
+  '极',
+  '恒河沙',
+  '阿僧祇',
+  '那由他',
+  '不可思议',
+  '无量大数',
+  '元会',
+  '鸿蒙元',
+]
 
 function normalize(coefficient: bigint, scale: number): [bigint, number] {
   if (!coefficient || Number.isNaN(scale)) return [0n, 0]
@@ -52,7 +72,7 @@ export class BigNum {
       this.m = value.m
       this.e = value.e
     } else {
-      [this.m, this.e] = parse(String(value))
+      ;[this.m, this.e] = parse(String(value))
     }
   }
 
@@ -68,8 +88,7 @@ export class BigNum {
 
   cmp(value: Amount): number {
     const b = BigNum.of(value)
-    if (this.m && b.m && (this.m > 0n) === (b.m > 0n) && this.e !== b.e)
-      return (this.e > b.e) === (this.m > 0n) ? 1 : -1
+    if (this.m && b.m && this.m > 0n === b.m > 0n && this.e !== b.e) return this.e > b.e === this.m > 0n ? 1 : -1
     return this.m < b.m ? -1 : this.m > b.m ? 1 : 0
   }
 
@@ -96,7 +115,7 @@ export class BigNum {
   div(value: Amount): BigNum {
     const b = BigNum.of(value)
     if (!b.m) return new BigNum()
-    return BigNum.create(this.m * ten[P + 1] / b.m, this.e - b.e - P - 1)
+    return BigNum.create((this.m * ten[P + 1]) / b.m, this.e - b.e - P - 1)
   }
 
   pow(power: number): BigNum {
@@ -124,12 +143,12 @@ export class BigNum {
     if (!this.m) return '0'
     const sign = this.m < 0n ? '-' : ''
     const digits = this.m.toString().slice(sign.length).replace(/0+$/, '')
-    return sign + (this.e < -6 || this.e > 20
-      ? decimal(digits, 1) + 'e' + this.e
-      : decimal(digits, this.e + 1))
+    return sign + (this.e < -6 || this.e > 20 ? decimal(digits, 1) + 'e' + this.e : decimal(digits, this.e + 1))
   }
 
-  toJSON(): string { return this.toString() }
+  toJSON(): string {
+    return this.toString()
+  }
 
   format(precision = 2): string {
     if (!this.m) return '0'
@@ -137,7 +156,7 @@ export class BigNum {
     const places = Math.min(12, Math.max(0, Math.floor(precision))) || 0
     let e = this.e
     const useScientific = (x: number) => x < -places || x >= units.length * 4
-    const point = (x: number) => useScientific(x) ? 1 : x < 0 ? x + 1 : (x % 4) + 1
+    const point = (x: number) => (useScientific(x) ? 1 : x < 0 ? x + 1 : (x % 4) + 1)
     const factor = ten[P - point(e) - places]
     const rounded = ((this.m < 0n ? -this.m : this.m) + factor / 2n) / factor
     let digits = rounded.toString()

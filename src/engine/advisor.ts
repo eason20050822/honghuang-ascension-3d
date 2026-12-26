@@ -37,7 +37,10 @@ export function advisor(s: AdvisorState): { text: string; action: AdvisorAction 
     return { text: '将近圆满，先备一枚丹药助你破境。', action: 'craft' }
   }
   if (s.progress >= 85 || (s.level === 0 && s.progress < 25)) {
-    return { text: s.level === 0 ? '先点吐纳，引灵气入体，积攒修为。' : '离圆满只差一步，吐纳补足修为。', action: 'breath' }
+    return {
+      text: s.level === 0 ? '先点吐纳，引灵气入体，积攒修为。' : '离圆满只差一步，吐纳补足修为。',
+      action: 'breath',
+    }
   }
   if (s.items === 0 && s.stone >= 20) {
     return { text: '手中尚无法宝，试试混沌垂钓。', action: 'fish' }
