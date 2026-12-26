@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env*
+.cache/
+test-results/
+*.local
+.DS_Store
+.vscode/
+
+*.local.*
